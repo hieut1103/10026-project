@@ -1,5 +1,5 @@
 <?php
-$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: 'index.php';$authMessage = '';
+$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: 'index.php';$authMessage = ''; /*fallback time*/
 $authOpen = isset($_GET['auth_open']) && $_GET['auth_open'] === '1';$activeTab = (isset($_GET['auth_tab']) &&$_GET['auth_tab'] === 'signup') ? 'signup' : 'signin';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {$authOpen = true;
@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {$aut
     }
 }
 
-$baseQuery =$_GET;
+$baseQuery =$_GET; 
 unset($baseQuery['auth_open'],$baseQuery['auth_tab']);
 
 $toggleQuery =$baseQuery;
@@ -104,7 +104,6 @@ $signedInUser =$_SESSION['auth_user'] ?? null;
     <?php endif; ?>
 
     <a href="<?= htmlspecialchars($toggleUrl, ENT_QUOTES, 'UTF-8') ?>" class="floating-auth-pill">
-        <i class="fa-solid fa-user"></i>
         <span><?= $signedInUser ? 'Hi, ' . $signedInUser : 'Sign In / Sign Up' ?></span>
     </a>
 </div>
