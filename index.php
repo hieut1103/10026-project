@@ -20,7 +20,7 @@
         <header>
             <nav class="nav-bar">
                 <span class="logo">
-                    <a href="index.html"> 
+                    <a href="index.php"> 
                         <img src="images/logo.png" alt="company logo">
                     </a>
                 </span>
@@ -30,10 +30,10 @@
                 <label for="menu-checkbox" class="menu-toggle">☰</label>
 
                 <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="jobs.html">Career</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="jobs.php">Career</a></li>
+                    <li><a href="about.php">About</a></li>
+                    <li><a href="contact.php">Contact</a></li>
                 </ul>
 
                 <!-- Search stays visible outside the hamburger menu -->
@@ -49,7 +49,7 @@
                     </button>
                 </form>
                 <button class="apply-button">   
-                    <a href="apply.html">Apply now</a>
+                    <a href="apply.php">Apply now</a>
                 </button>      
             </nav>
         </header>
@@ -67,8 +67,8 @@
                     </p>
                     <br>
                     <div>
-                        <a href="jobs.html" class="primary-button">Explore Careers &rarr;</a>
-                        <a href="about.html" class="secondary-button">Learn About Us</a>
+                        <a href="jobs.php" class="primary-button">Explore Careers &rarr;</a>
+                        <a href="about.php" class="secondary-button">Learn About Us</a>
                     </div>
                 </div>
             </section>
@@ -84,7 +84,7 @@
                     </p>
                     
                     <div>
-                        <a href="jobs.html" class="primary-button view-all-jobs">
+                        <a href="jobs.php" class="primary-button view-all-jobs">
                             View all jobs &rarr;
                         </a>
                     </div>
@@ -95,7 +95,7 @@
                             <div class="job-card-content">
                                 <h3>Frontend Developer</h3>
                                 <p>Build accessible and user-friendly healthcare websites.</p>
-                                <a href="jobs.html" class="primary-button view-detail">View Details →</a>
+                                <a href="jobs.php" class="primary-button view-detail">View Details →</a>
                             </div>
                         </article>
 
@@ -104,7 +104,7 @@
                             <div class="job-card-content">
                                 <h3>UI/UX Designer</h3>
                                 <p>Design intuitive digital experiences for patients and healthcare teams.</p>
-                                <a href="jobs.html" class="primary-button view-detail">View Details →</a>
+                                <a href="jobs.php" class="primary-button view-detail">View Details →</a>
                             </div>
                         </article>
 
@@ -113,7 +113,7 @@
                             <div class="job-card-content">
                                 <h3>Backend Developer</h3>
                                 <p>Develop reliable systems for appointments and patient platforms.</p>
-                                <a href="jobs.html" class="primary-button view-detail">View Details →</a>
+                                <a href="jobs.php" class="primary-button view-detail">View Details →</a>
                             </div>
                         </article>
 
@@ -122,7 +122,7 @@
                             <div class="job-card-content"> 
                                 <h3>IT Support Specialist</h3>
                                 <p>Provide technical support and maintain reliable IT systems for healthcare staff.</p>
-                                <a href="jobs.html" class="primary-button view-detail">View Details →</a>
+                                <a href="jobs.php" class="primary-button view-detail">View Details →</a>
                             </div>
                         </article>
 
@@ -131,7 +131,7 @@
                             <div class="job-card-content">
                                 <h3>Digital Health Content Specialist</h3>
                                 <p>Create clear, accurate, and accessible health information for digital platforms.</p>
-                                <a href="jobs.html" class="primary-button view-detail">View Details →</a>
+                                <a href="jobs.php" class="primary-button view-detail">View Details →</a>
                             </div>
                         </article>
 
@@ -140,7 +140,7 @@
                             <div class="job-card-content">
                                 <h3>QA Tester</h3>
                                 <p>Test digital healthcare applications to identify bugs and ensure software quality.</p>
-                                <a href="jobs.html" class="primary-button view-detail">View Details →</a>
+                                <a href="jobs.php" class="primary-button view-detail">View Details →</a>
                             </div>
                         </article>
                     </div>
@@ -214,7 +214,7 @@
                         people with better healthcare.
                     </p>
 
-                    <a href="about.html" class="about-button">
+                    <a href="about.php" class="about-button">
                         Learn More About Us
                     </a>
                 </div>
@@ -236,7 +236,7 @@
             <div class="footer-container">
                 <div class="footer-about">
                     <span class="logo">
-                        <a href="index.html"> 
+                        <a href="index.php"> 
                             <img src="images/logo.png" alt="company logo">
                         </a>
                     </span>
@@ -246,10 +246,10 @@
                 <div class="footer-links">
                     <h3 style="color: black;">Quick links</h3>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="jobs.html">Career</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="about.php">About Us</a></li>
+                        <li><a href="jobs.php">Career</a></li>
+                        <li><a href="contact.php">Contact</a></li>
                     </ul>
                 </div>
 
@@ -280,5 +280,6 @@
                 <p>G01 Digital Health &amp; Wellness Provider</p>
             </div>
         </footer>
+        <?php include 'floating_auth.php'; ?>
     </body>
 </html>

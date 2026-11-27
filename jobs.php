@@ -26,7 +26,7 @@
         <header>
             <nav class="nav-bar">
                 <span class="logo">
-                    <a href="index.html"> 
+                    <a href="index.php"> 
                         <img src="images/logo.png" alt="company logo">
                     </a>
                 </span>
@@ -35,10 +35,10 @@
                 <label for="menu-checkbox" class="menu-toggle">☰</label>
 
                 <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="jobs.html" class="active">Career</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="index.php">Home</a></li>
+                    <li><a href="jobs.php" class="active">Career</a></li>
+                    <li><a href="about.php">About</a></li>
+                    <li><a href="contact.php">Contact</a></li>
                 </ul>
 
                 <form action="" id="search-box">
@@ -54,7 +54,7 @@
                 </form>
 
                 <button class="apply-button">   
-                    <a href="apply.html">Apply now</a>
+                    <a href="apply.php">Apply now</a>
                 </button>      
             </nav>
         </header>
@@ -253,7 +253,7 @@
                             </ul>
 
                             <div class="apply-action-wrap">
-                                <a href="apply.html?ref=FE102" class="primary-button">Apply For This Role &rarr;</a>
+                                <a href="apply.php?ref=FE102" class="primary-button">Apply For This Role &rarr;</a>
                             </div>
                         </article>
 
@@ -290,7 +290,7 @@
                             </ul>
 
                             <div class="apply-action-wrap">
-                                <a href="apply.html?ref=UX204" class="primary-button">Apply For This Role &rarr;</a>
+                                <a href="apply.php?ref=UX204" class="primary-button">Apply For This Role &rarr;</a>
                             </div>
                         </article>
 
@@ -327,7 +327,7 @@
                             </ul>
 
                             <div class="apply-action-wrap">
-                                <a href="apply.html?ref=BE306" class="primary-button">Apply For This Role &rarr;</a>
+                                <a href="apply.php?ref=BE306" class="primary-button">Apply For This Role &rarr;</a>
                             </div>
                         </article>
 
@@ -364,7 +364,7 @@
                             </ul>
 
                             <div class="apply-action-wrap">
-                                <a href="apply.html?ref=IT408" class="primary-button">Apply For This Role &rarr;</a>
+                                <a href="apply.php?ref=IT408" class="primary-button">Apply For This Role &rarr;</a>
                             </div>
                         </article>
 
@@ -401,7 +401,7 @@
                             </ul>
 
                             <div class="apply-action-wrap">
-                                <a href="apply.html?ref=HC510" class="primary-button">Apply For This Role &rarr;</a>
+                                <a href="apply.php?ref=HC510" class="primary-button">Apply For This Role &rarr;</a>
                             </div>
                         </article>
 
@@ -438,7 +438,7 @@
                             </ul>
 
                             <div class="apply-action-wrap">
-                                <a href="apply.html?ref=QA612" class="primary-button">Apply For This Role &rarr;</a>
+                                <a href="apply.php?ref=QA612" class="primary-button">Apply For This Role &rarr;</a>
                             </div>
                         </article>
                     </div>
@@ -450,7 +450,7 @@
             <div class="footer-container">
                 <div class="footer-about">
                     <span class="logo">
-                        <a href="index.html"> 
+                        <a href="index.php"> 
                             <img src="images/logo.png" alt="company logo">
                         </a>
                     </span>
@@ -460,10 +460,10 @@
                 <div class="footer-links">
                     <h3 style="color: black;">Quick links</h3>
                     <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About Us</a></li>
-                        <li><a href="jobs.html">Career</a></li>
-                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.php">Home</a></li>
+                        <li><a href="about.php">About Us</a></li>
+                        <li><a href="jobs.php">Career</a></li>
+                        <li><a href="contact.php">Contact</a></li>
                     </ul>
                 </div>
 
@@ -494,5 +494,6 @@
                 <p>G01 Digital Health &amp; Wellness Provider</p>
             </div>
         </footer>
+        <?php include 'floating_auth.php'; ?>
     </body>
 </html>
