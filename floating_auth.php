@@ -1,62 +1,43 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: 'index.php';$authMessage = '';
+$authOpen = isset($_GET['auth_open']) && $_GET['auth_open'] === '1';$activeTab = (isset($_GET['auth_tab']) &&$_GET['auth_tab'] === 'signup') ? 'signup' : 'signin';
 
-$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$authMessage = '';
-$authOpen = isset($_GET['auth_open']) && $_GET['auth_open'] === '1';
-$activeTab = (isset($_GET['auth_tab']) && $_GET['auth_tab'] === 'signup') ? 'signup' : 'signin';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
-    $authOpen = true;
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {$authOpen = true;
 
     if ($_POST['auth_action'] === 'logout') {
         unset($_SESSION['auth_user']);
-        $authMessage = 'You have signed out.';
-        $authOpen = false;
-    } elseif ($_POST['auth_action'] === 'signin') {
-        $activeTab = 'signin';
+        $authMessage = 'You have signed out.';$authOpen = false;
+    } elseif ($_POST['auth_action'] === 'signin') {$activeTab = 'signin';
         $email = trim($_POST['signin_email'] ?? '');
-        if ($email !== '') {
-            $namePart = explode('@', $email)[0];
-            $_SESSION['auth_user'] = htmlspecialchars($namePart, ENT_QUOTES, 'UTF-8');
-            $authMessage = 'Signed in successfully!';
+        if ($email !== '') {$namePart = explode('@', $email)[0];$_SESSION['auth_user'] = htmlspecialchars($namePart, ENT_QUOTES, 'UTF-8');$authMessage = 'Signed in successfully!';
         }
-    } elseif ($_POST['auth_action'] === 'signup') {
-        $activeTab = 'signup';
+    } elseif ($_POST['auth_action'] === 'signup') {$activeTab = 'signup';
         $fullName = trim($_POST['signup_name'] ?? '');
-        if ($fullName !== '') {
-            $firstName = explode(' ', $fullName)[0];
-            $_SESSION['auth_user'] = htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8');
-            $authMessage = 'Account created! Welcome, ' . $_SESSION['auth_user'] . '.';
+        if ($fullName !== '') {$firstName = explode(' ', $fullName)[0];$_SESSION['auth_user'] = htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8');$authMessage = 'Account created! Welcome, ' . $_SESSION['auth_user'] . '.';
         }
     }
 }
 
-$baseQuery = $_GET;
-unset($baseQuery['auth_open'], $baseQuery['auth_tab']);
+$baseQuery =$_GET;
+unset($baseQuery['auth_open'],$baseQuery['auth_tab']);
 
-$toggleQuery = $baseQuery;
-$toggleQuery['auth_open'] = $authOpen ? '0' : '1';
-$toggleQuery['auth_tab'] = $activeTab;
+$toggleQuery =$baseQuery;
+$toggleQuery['auth_open'] =$authOpen ? '0' : '1';
+$toggleQuery['auth_tab'] =$activeTab;
 $toggleUrl = $currentPath . '?' . http_build_query($toggleQuery);
 
-$closeQuery = $baseQuery;
-$closeQuery['auth_open'] = '0';
-$closeUrl = $currentPath . '?' . http_build_query($closeQuery);
+$closeQuery =$baseQuery;
+$closeQuery['auth_open'] = '0';$closeUrl = $currentPath . '?' . http_build_query($closeQuery);
 
-$signinQuery = $baseQuery;
+$signinQuery =$baseQuery;
 $signinQuery['auth_open'] = '1';
-$signinQuery['auth_tab'] = 'signin';
-$signinTabUrl = $currentPath . '?' . http_build_query($signinQuery);
+$signinQuery['auth_tab'] = 'signin';$signinTabUrl = $currentPath . '?' . http_build_query($signinQuery);
 
-$signupQuery = $baseQuery;
+$signupQuery =$baseQuery;
 $signupQuery['auth_open'] = '1';
-$signupQuery['auth_tab'] = 'signup';
-$signupTabUrl = $currentPath . '?' . http_build_query($signupQuery);
+$signupQuery['auth_tab'] = 'signup';$signupTabUrl = $currentPath . '?' . http_build_query($signupQuery);
 
-$signedInUser = $_SESSION['auth_user'] ?? null;
+$signedInUser =$_SESSION['auth_user'] ?? null;
 ?>
 
 <div class="floating-auth-wrapper">

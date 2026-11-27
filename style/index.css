@@ -29,9 +29,15 @@
 }
 /* I consulted the web template from 123website  #31118*/
 
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     height: fit-content;
-    background-color:  var(--body--color);
+    background-color:  var(--body-color);
 
 }
 hr {
@@ -51,6 +57,8 @@ hr {
     background-color: var(--nav-color);
     box-sizing: border-box;
     position: fixed;
+    top: 0;
+    left: 0;
     z-index: 2000;
 }
 /*------------------------------------*/
@@ -242,7 +250,7 @@ hr {
    
 
 .primary-button:hover {
-    background-color: var(--primary-button-hoverr);
+    background-color: var(--primary-button-hover);
     color: var(--text-color-primary-button-hover);
     transform: translate(2px,-3px);
     
@@ -269,12 +277,15 @@ hr {
 }
 /*----------------------------------------------------------------------*/
 .jobs-brief {
-    height: 1600px;;
+    min-height: 1600px;
+    height: auto;
+    padding-bottom: 100px;
     background-color: var(--background-1);
     z-index: 1;
 }
 .label-and-description-placed-center {
     width: 100%;
+    padding: 0 24px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -292,7 +303,7 @@ hr {
 }
 .label-and-description-placed-center h2{
     color: var(--text-color);
-    font-size: 80px;
+    font-size: clamp(36px, 5vw, 80px);
     margin-bottom: 20px;
 
 }
@@ -304,14 +315,18 @@ hr {
 /*------------------------------------*/
 .cards-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 50px;
     margin-top: 100px;
     row-gap: 100px;
+    width: 100%;
+    max-width: 1340px;
     
 }
 .job-card {
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
+    justify-self: center;
     background-color: var(--card);
     padding: 0px;
     border-radius: 16px;
@@ -386,7 +401,8 @@ hr {
 background-color:#193952;  
        
       
-    height: 700px;
+    min-height: 700px;
+    height: auto;
     padding: 100px;
     color: var(--text-color);
     
@@ -403,7 +419,7 @@ background-color:#193952;
 }
 .benefits-grid {
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 50px;
     margin-top: 100px;
     
@@ -429,7 +445,7 @@ background-color:#193952;
 /* About Company Section */
 .about-section {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     align-items: center;
     gap: 70px;
     padding: 100px 8%;
@@ -439,6 +455,7 @@ background-color:#193952;
 
 .about-content {
     max-width: 650px;
+    min-width: 0;
 }
 
 .about-label {
@@ -487,6 +504,7 @@ background-color:#193952;
     display: flex;
     justify-content: center;
     align-items: center;
+    min-width: 0;
     min-height: 350px;
     padding: 30px;
     border-radius: 24px;
@@ -655,6 +673,100 @@ footer {
 }
 
 /* ========================================
+   INTERMEDIATE / TABLET VIEWPORT FIX
+   ======================================== */
+
+@media (max-width: 1100px) and (min-width: 601px) {
+    .nav-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px 12px;
+        height: auto;
+        min-height: 80px;
+        padding: 10px 4%;
+    }
+
+    .logo {
+        margin-left: 0;
+    }
+
+    .logo img {
+        width: 100px;
+    }
+
+    .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links > li > a {
+        padding: 4px 8px;
+        font-size: 14px;
+    }
+
+    #search-box {
+        margin-left: 0;
+    }
+
+    #search-box:hover,
+    #search-box:has(#search-text:not(:placeholder-shown)) {
+        width: 190px;
+    }
+
+    #search-box:hover #search-text {
+        width: 145px;
+    }
+
+    #search-box:has(#search-text:not(:placeholder-shown)) #search-text {
+        width: 135px;
+    }
+
+    .apply-button {
+        padding: 12px 20px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    .apply-button a {
+        font-size: 14px;
+    }
+
+    #menu-checkbox,
+    .menu-toggle {
+        display: none;
+    }
+
+    .cards-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        margin-top: 60px;
+        row-gap: 48px;
+    }
+
+    .benefits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px;
+        margin-top: 60px;
+    }
+
+    .benefit-container {
+        padding: 70px 5%;
+    }
+
+    .benefit-container h2 {
+        font-size: 42px;
+    }
+
+    .about-section {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+        padding: 70px 6%;
+    }
+}
+
+/* ========================================
    FOOTER - TABLET
    ======================================== */
 
@@ -703,7 +815,7 @@ footer {
 /*------------------------------------------------------------------------------------------*/
 /* Desktop: hide the checkbox and hamburger icon */
 /* Desktop navbar layout */
-@media (min-width: 901px) {
+@media (min-width: 1101px) {
     .nav-bar {
         display: grid;
         grid-template-columns: 180px minmax(0, 1fr) auto auto;
@@ -861,7 +973,7 @@ footer {
                 rgba(21, 88, 147, 0.65),
                 rgba(18, 48, 74, 0.65)
             ),
-            url("hero-background.png");  
+            url("../images/hero-background.png");  
     }
     .hero-content {
         margin-bottom: 0px;
@@ -889,7 +1001,8 @@ footer {
     }
 /*-----------------------------------------*/
 .jobs-brief {
-    height: 3550px;
+    height: auto;
+    min-height: 3550px;
     background-color: var(--background-1);
     z-index: 1;
 }
@@ -940,6 +1053,7 @@ footer {
 }
 .job-card {
     width: 95%;
+    max-width: 400px;
     background-color: var(--card);
     padding: 0px;
     border-radius: 16px;
@@ -1018,7 +1132,7 @@ background-color:#193952;
     width: 100%;
     
     height: fit-content;
-    padding: 100px;
+    padding: 100px 24px;
     color: var(--text-color);
     align-items: center;
     text-align: center;
@@ -1034,10 +1148,9 @@ background-color:#193952;
     font-family:  'Times New Roman', Times, serif;
     font-weight: 200;
     width: 100%;
-    white-space: nowrap;
+    white-space: normal;
     text-align: center;
-    position: relative;
-    right: 40px;
+    position: static;
 }
 .benefits-grid {
     
@@ -1047,7 +1160,8 @@ background-color:#193952;
     text-align: center;
     display: flex;
     flex-direction: column;
-    width: 370px;
+    width: 100%;
+    max-width: 370px;
    
     
     
@@ -1351,10 +1465,22 @@ background-color:#193952;
     padding: 8px 0;
 }
 
-.auth-logout-link {
-    display: inline-block;
-    margin-top: 12px;
-    color: #FCA5A5;
-    font-size: 13px;
-    text-decoration: underline;
+@media (max-width: 600px) {
+    .floating-auth-wrapper {
+        bottom: 14px;
+        right: 14px;
+    }
+
+    .floating-auth-pill {
+        padding: 10px 16px;
+        font-size: 13px;
+        gap: 7px;
+    }
+
+    .floating-auth-card {
+        bottom: 52px;
+        right: 0;
+        width: min(320px, calc(100vw - 28px));
+        padding: 16px;
+    }
 }
