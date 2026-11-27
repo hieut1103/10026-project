@@ -1192,3 +1192,169 @@ background-color:#193952;
     }
 }
 /* to my team members, !important is used to override normal rules in media res */
+
+/* Adding floating auth pill button for signin and signup */
+.floating-auth-wrapper {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+}
+
+.floating-auth-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #14B8A6, #0D9488);
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 13px 22px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(13, 43, 69, 0.45), 0 0 0 4px rgba(20, 184, 166, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.floating-auth-pill:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(13, 43, 69, 0.55), 0 0 0 6px rgba(20, 184, 166, 0.3);
+}
+
+.floating-auth-card {
+    position: absolute;
+    bottom: 64px;
+    right: 0;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    background: rgba(13, 43, 69, 0.96);
+    border: 1px solid rgba(20, 184, 166, 0.35);
+    border-radius: 18px;
+    padding: 22px;
+    color: #EAF4F8;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.auth-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.auth-card-header h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #ffffff;
+}
+
+.auth-close-link {
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 20px;
+    line-height: 1;
+    padding: 2px 8px;
+    border-radius: 8px;
+}
+
+.auth-close-link:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 4px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    gap: 4px;
+}
+
+.auth-tab-link {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #CBD5E1;
+    padding: 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.auth-tab-link.active {
+    background: #14B8A6;
+    color: #ffffff;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+}
+
+.auth-input-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+
+.auth-input-group input {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.auth-input-group input:focus {
+    outline: none;
+    border-color: #14B8A6;
+}
+
+.auth-submit-btn {
+    margin-top: 4px;
+    background: #14B8A6;
+    color: #ffffff;
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-submit-btn:hover {
+    background: #0D9488;
+}
+
+.auth-feedback {
+    font-size: 13px;
+    color: #5EEAD4;
+    text-align: center;
+    margin: 10px 0 0;
+}
+
+.auth-signed-in-box {
+    text-align: center;
+    padding: 8px 0;
+}
+
+.auth-logout-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #FCA5A5;
+    font-size: 13px;
+    text-decoration: underline;
+}
