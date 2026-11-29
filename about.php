@@ -73,6 +73,49 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <section class="about-page-section">
             <div class="about-content-block">
+                <h2>Company Background</h2>
+                <div class="about-copy">
+                    <p>
+                        Chin-su Clinic is a healthcare technology careers project dedicated to connecting people with
+                        <span class="company-highlight">meaningful career opportunities</span> while
+                        helping businesses find the <span class="company-highlight">right talent</span>. We aim to create a
+                        professional and supportive environment where job seekers can
+                        <span class="company-highlight">develop their skills</span>, explore new possibilities, and
+                        build <span class="company-highlight">successful careers</span>. Through our commitment to
+                        <span class="company-highlight">quality service</span> and strong relationships,
+                        we strive to make the recruitment process easier and more effective for everyone.
+                    </p>
+                </div>
+            </div>
+
+            <div class="about-content-block">
+                <h2>Our Core Values</h2>
+                <ol class="about-values">
+                    <li>
+                        <h3>Integrity</h3>
+                        <p>We believe in honesty, transparency, and treating everyone with fairness and respect.</p>
+                    </li>
+                    <li>
+                        <h3>Collaboration</h3>
+                        <p>We value teamwork and strong relationships between our employees, clients, and job seekers.</p>
+                        <p>For this project, that meant dividing work across the homepage and navigation, job listings, application form, and company information.</p>
+                    </li>
+                    <li>
+                        <h3>Innovation</h3>
+                        <p>We continuously look for better ways to improve our services and adapt to changing needs.</p>
+                    </li>
+                    <li>
+                        <h3>Excellence</h3>
+                        <p>We are committed to delivering high-quality service and achieving the best possible results.</p>
+                    </li>
+                    <li>
+                        <h3>Growth</h3>
+                        <p>We encourage continuous learning and development, helping individuals and businesses reach their full potential.</p>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="about-content-block">
                 <h2>Project Group Details</h2>
                 <ul class="nested-info-list">
                     <li>Group Name: G01
@@ -93,44 +136,56 @@ if (session_status() === PHP_SESSION_NONE) {
             </div>
 
             <div class="about-content-block">
-                <h2>Member Contributions &amp; Personal Quotes</h2>
-                <dl class="contributions-dl">
-                    <dt>Tran Truong Hieu</dt>
-                    <dd>
-                        <strong>Contribution:</strong> Position Descriptions, job reference codes, detailed job specifications, salary, benefits, and application links.
-                        <div class="quote-box">
-                            "Học hỏi không bao giờ là muộn, quan trọng là sự kiên trì."
-                            <span class="quote-translation">Translation: "It's never too late to learn; perseverance is what matters most."</span>
+                <h2>Meet the Members</h2>
+                <div class="member-grid">
+                    <article class="member-card">
+                        <img src="images/truong-hieu.png" alt="Tran Truong Hieu" class="member-photo" loading="lazy" decoding="async">
+                        <div class="member-card-content">
+                            <h3>Tran Truong Hieu</h3>
+                            <p><strong>Contribution:</strong> Position Descriptions, job reference codes, detailed job specifications, salary, benefits, and application links.</p>
+                            <blockquote class="quote-box">
+                                "Học hỏi không bao giờ là muộn, quan trọng là sự kiên trì."
+                                <span class="quote-translation">Translation: "It's never too late to learn; perseverance is what matters most."</span>
+                            </blockquote>
                         </div>
-                    </dd>
+                    </article>
 
-                    <dt>Truong Viet Dung</dt>
-                    <dd>
-                        <strong>Contribution:</strong> Homepage layout, core architecture, global header/navigation bar, and global footer structure.
-                        <div class="quote-box">
-                            "Làm việc nhóm tốt là chìa khóa dẫn đến thành công."
-                            <span class="quote-translation">Translation: "Good teamwork is the key that leads to success."</span>
+                    <article class="member-card">
+                        <img src="images/dung-truong.png" alt="Truong Viet Dung" class="member-photo" loading="lazy" decoding="async">
+                        <div class="member-card-content">
+                            <h3>Truong Viet Dung</h3>
+                            <p><strong>Contribution:</strong> Homepage layout, core architecture, global header/navigation bar, and global footer structure.</p>
+                            <blockquote class="quote-box">
+                                "Làm việc nhóm tốt là chìa khóa dẫn đến thành công."
+                                <span class="quote-translation">Translation: "Good teamwork is the key that leads to success."</span>
+                            </blockquote>
                         </div>
-                    </dd>
+                    </article>
 
-                    <dt>Nguyen Hoang An</dt>
-                    <dd>
-                        <strong>Contribution:</strong> Job Application Form including text input fields, selection dropdowns, radio buttons, checkboxes, text areas, and validation rules.
-                        <div class="quote-box">
-                            "Chi tiết nhỏ tạo nên sự hoàn hảo lớn."
-                            <span class="quote-translation">Translation: "Small details create great perfection."</span>
+                    <article class="member-card">
+                        <img src="images/hoang-an.png" alt="Nguyen Hoang An" class="member-photo" loading="lazy" decoding="async">
+                        <div class="member-card-content">
+                            <h3>Nguyen Hoang An</h3>
+                            <p><strong>Contribution:</strong> Job Application Form including text input fields, selection dropdowns, radio buttons, checkboxes, text areas, and validation rules.</p>
+                            <blockquote class="quote-box">
+                                "Chi tiết nhỏ tạo nên sự hoàn hảo lớn."
+                                <span class="quote-translation">Translation: "Small details create great perfection."</span>
+                            </blockquote>
                         </div>
-                    </dd>
+                    </article>
 
-                    <dt>Nguyen Tran Anh Minh</dt>
-                    <dd>
-                        <strong>Contribution:</strong> Company background narrative, team member profile sections, and core values layout.
-                        <div class="quote-box">
-                            "Sáng tạo là khi bạn thấy những gì người khác không thấy."
-                            <span class="quote-translation">Translation: "Creativity is seeing what others do not see."</span>
+                    <article class="member-card">
+                        <img src="images/anh-minh.png" alt="Nguyen Tran Anh Minh" class="member-photo" loading="lazy" decoding="async">
+                        <div class="member-card-content">
+                            <h3>Nguyen Tran Anh Minh</h3>
+                            <p><strong>Contribution:</strong> Company background narrative, team member profile sections, and core values layout.</p>
+                            <blockquote class="quote-box">
+                                "Sáng tạo là khi bạn thấy những gì người khác không thấy."
+                                <span class="quote-translation">Translation: "Creativity is seeing what others do not see."</span>
+                            </blockquote>
                         </div>
-                    </dd>
-                </dl>
+                    </article>
+                </div>
             </div>
 
             <div class="about-content-block">
@@ -167,55 +222,13 @@ if (session_status() === PHP_SESSION_NONE) {
                             </tr>
                             <tr>
                                 <td>Nguyen Tran Anh Minh</td>
-                                <td>Hanoi, Vietnam</td>
-                                <td>Plays guitar while in call</td>
-                                <td>Mixed Nuts</td>
+                                <td>Hai Phong, Vietnam</td>
+                                <td>Plays bass while in call</td>
+                                <td>Cream Puffs</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-            </div>
-
-            <div class="about-content-block">
-                <h2>Company Background</h2>
-                <div class="about-copy">
-                    <p>
-                        Our company is dedicated to connecting people with
-                        <span class="company-highlight">meaningful career opportunities</span> while
-                        helping businesses find the <span class="company-highlight">right talent</span>. We aim to create a
-                        professional and supportive environment where job seekers can
-                        <span class="company-highlight">develop their skills</span>, explore new possibilities, and
-                        build <span class="company-highlight">successful careers</span>. Through our commitment to
-                        <span class="company-highlight">quality service</span> and strong relationships,
-                        we strive to make the recruitment process easier and more effective for everyone.
-                    </p>
-                </div>
-            </div>
-
-            <div class="about-content-block">
-                <h2>Our Core Values</h2>
-                <ol class="about-values">
-                    <li>
-                        <h3>Integrity</h3>
-                        <p>We believe in honesty, transparency, and treating everyone with fairness and respect.</p>
-                    </li>
-                    <li>
-                        <h3>Collaboration</h3>
-                        <p>We value teamwork and strong relationships between our employees, clients, and job seekers.</p>
-                    </li>
-                    <li>
-                        <h3>Innovation</h3>
-                        <p>We continuously look for better ways to improve our services and adapt to changing needs.</p>
-                    </li>
-                    <li>
-                        <h3>Excellence</h3>
-                        <p>We are committed to delivering high-quality service and achieving the best possible results.</p>
-                    </li>
-                    <li>
-                        <h3>Growth</h3>
-                        <p>We encourage continuous learning and development, helping individuals and businesses reach their full potential.</p>
-                    </li>
-                </ol>
             </div>
         </section>
     </main>
