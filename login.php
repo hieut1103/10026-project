@@ -10,6 +10,7 @@ if (isset($_GET['logout']) && $_GET['logout'] === '1') {
         $_SESSION['hr_full_name'],
         $_SESSION['hr_role'],
         $_SESSION['auth_user'],
+        $_SESSION['auth_user_id'],
         $_SESSION['auth_email'],
         $_SESSION['auth_role']
     );

@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `eoi` (
   `phone_number` varchar(12) NOT NULL,
   `skills` varchar(255) DEFAULT '',
   `other_skills` varchar(500) DEFAULT '',
-  `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
+  `status` enum('New','Current','Final','Accepted','Rejected') NOT NULL DEFAULT 'New',
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`EOInumber`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -155,7 +155,8 @@ CREATE TABLE IF NOT EXISTS `users` (
   `full_name` varchar(100) NOT NULL,
   `email` varchar(150) DEFAULT NULL,
   `password` varchar(255) NOT NULL,
-  `role` enum('admin','manager','candidate') NOT NULL DEFAULT 'manager',
+  `role` enum('admin','manager','employee','candidate') NOT NULL DEFAULT 'manager',
+  `job_reference` char(5) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`user_id`),
   UNIQUE KEY `username` (`username`),

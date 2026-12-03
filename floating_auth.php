@@ -26,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
     } elseif ($action === 'logout') {
         unset(
             $_SESSION['auth_user'],
+            $_SESSION['auth_user_id'],
             $_SESSION['auth_email'],
             $_SESSION['auth_role'],
             $_SESSION['hr_logged_in'],
@@ -51,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
             if ($user) {
                 $displayName = explode('@', $user['username'])[0];
                 $_SESSION['auth_user']  = $displayName;
+                $_SESSION['auth_user_id'] = (int)$user['user_id'];
                 $_SESSION['auth_email'] = $user['email'];
                 $_SESSION['auth_role']  = $user['role'];
 
@@ -63,6 +65,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
                     $isHrLoggedIn = true;
                 }
                 $authMessage = 'Signed in successfully!';
+                if ($user['role'] === 'employee' || $isHrLoggedIn) {
+                    $authOpen = false;
+                }
             } else {
                 $authMessage = 'Invalid username/email or password.';
                 $authMessageType = 'error';
@@ -108,6 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
                     if ($ins->execute()) {
                         $firstName = explode(' ', $fullName)[0];
                         $_SESSION['auth_user']  = $firstName;
+                        $_SESSION['auth_user_id'] = (int)$ins->insert_id;
                         $_SESSION['auth_email'] = $email;
                         $_SESSION['auth_role']  = 'candidate';
                         $authMessage = 'Account created! Welcome, ' . $_SESSION['auth_user'] . '.';
@@ -166,6 +172,8 @@ $csrfToken = get_csrf_token();
 $portalJobRefs = [];
 $portalEoiData = null;
 $candidateEois = [];
+$employeePosition = null;
+$isEmployee = !$isHrLoggedIn && ($_SESSION['auth_role'] ?? '') === 'employee';
 $activeJobs = [];
 
 if ($authOpen && $signedInUser) {
@@ -180,6 +188,8 @@ if ($authOpen && $signedInUser) {
             'sort_dir'   => $_GET['portal_sort_dir'] ?? 'ASC',
         ];
         $portalEoiData = query_eoi_records($conn, $portalFilters);
+    } elseif ($isEmployee) {
+        $employeePosition = get_employee_position($conn, (int)($_SESSION['auth_user_id'] ?? 0));
     } else {
         $userEmail = (string)($_SESSION['auth_email'] ?? '');
         if ($userEmail !== '') {
@@ -216,7 +226,7 @@ unset(
     $preservedParams['portal_sort_by'],
     $preservedParams['portal_sort_dir']
 );
-$validStatuses = ['New', 'Current', 'Final'];
+$validStatuses = get_eoi_statuses();
 ?>
 
 <div class="floating-auth-wrapper">
@@ -228,10 +238,10 @@ $validStatuses = ['New', 'Current', 'Final'];
                     <div>
                         <span class="portal-role-badge">
                             <i class="fa-solid fa-database"></i>
-                            <?= $isHrLoggedIn ? 'ADMIN DATABASE PORTAL' : 'CANDIDATE DATABASE PORTAL' ?>
+                            <?= $isHrLoggedIn ? 'ADMIN DATABASE PORTAL' : ($isEmployee ? 'EMPLOYEE PORTAL' : 'CANDIDATE DATABASE PORTAL') ?>
                         </span>
                         <h3>
-                            <?= $isHrLoggedIn ? 'Expressions of Interest (EOI) Database' : 'My Applications &amp; Open Roles' ?>
+                            <?= $isHrLoggedIn ? 'Expressions of Interest (EOI) Database' : ($isEmployee ? 'My Position' : 'My Applications &amp; Open Roles') ?>
                         </h3>
                         <p class="portal-overlay-sub">
                             Signed in as <strong><?= e((string)$signedInUser) ?></strong>
@@ -239,6 +249,11 @@ $validStatuses = ['New', 'Current', 'Final'];
                                 (<?= e((string)$_SESSION['auth_email']) ?>)
                             <?php endif; ?>
                         </p>
+                        <?php if ($isEmployee): ?>
+                            <p class="portal-overlay-sub" style="font-size: 0.8em; opacity: 0.8; margin-top: 4px;">
+                                <i class="fa-solid fa-calendar-day"></i> Your salary is paid on the 4th day of each month.
+                            </p>
+                        <?php endif; ?>
                     </div>
                     <div class="portal-overlay-actions">
                         <?php if ($isHrLoggedIn): ?>
@@ -420,8 +435,25 @@ $validStatuses = ['New', 'Current', 'Final'];
                                 </table>
                             <?php endif; ?>
                         </div>
+                    <?php elseif ($isEmployee): ?>
+                        <h4 style="color: #5EEAD4; margin-bottom: 10px;">Current Position</h4>
+                        <div class="portal-table-scroll">
+                            <?php if ($employeePosition === null): ?>
+                                <p style="color: #CBD5E1;">No position has been assigned to your account yet. Please contact HR.</p>
+                            <?php else: ?>
+                                <table class="eoi-table">
+                                    <tbody>
+                                        <tr><th>Position</th><td><?= e($employeePosition['job_title']) ?> (<?= e($employeePosition['job_reference']) ?>)</td></tr>
+                                        <tr><th>Salary range</th><td>$<?= number_format((float)$employeePosition['salary_min'], 0) ?> - $<?= number_format((float)$employeePosition['salary_max'], 0) ?> <?= e($employeePosition['currency']) ?></td></tr>
+                                        <tr><th>Category</th><td><?= e($employeePosition['category']) ?></td></tr>
+                                        <tr><th>Employment type</th><td><?= e($employeePosition['employment_type']) ?></td></tr>
+                                        <tr><th>Location</th><td><?= e($employeePosition['location']) ?></td></tr>
+                                        <tr><th>Reports to</th><td><?= e(preg_replace('/^Reports directly to\s+/i', '', $employeePosition['reporting_line'])) ?></td></tr>
+                                    </tbody>
+                                </table>
+                            <?php endif; ?>
+                        </div>
                     <?php else: ?>
-                        <h4 style="color: #5EEAD4; margin-bottom: 10px;">My Submitted Expressions of Interest</h4>
                         <div class="portal-table-scroll" style="margin-bottom: 22px;">
                             <?php if (empty($candidateEois)): ?>
                                 <p style="color: #CBD5E1;">No EOIs found for <strong><?= e((string)($_SESSION['auth_email'] ?? '')) ?></strong>. <a href="apply.php" style="color: #5EEAD4;">Apply now</a>.</p>
@@ -442,7 +474,7 @@ $validStatuses = ['New', 'Current', 'Final'];
                                                 <td><strong>#<?= e((string)$cRow['EOInumber']) ?></strong></td>
                                                 <td><?= e($cRow['job_reference']) ?></td>
                                                 <td><?= e($cRow['first_name'] . ' ' . $cRow['last_name']) ?></td>
-                                                <td><span class="status-pill status-<?= e($cRow['status']) ?>"><?= e($cRow['status']) ?></span></td>
+                                                <td><span class="status-pill status-<?= e(eoi_status_class($cRow['status'])) ?>"><?= e(eoi_status_label($cRow['status'])) ?></span></td>
                                                 <td><?= e((string)$cRow['created_at']) ?></td>
                                             </tr>
                                         <?php endforeach; ?>
@@ -537,6 +569,6 @@ $validStatuses = ['New', 'Current', 'Final'];
     <?php endif; ?>
 
     <a href="<?= e($toggleUrl) ?>" class="floating-auth-pill">
-        <span><?= $signedInUser ? 'Hi, ' . e((string)$signedInUser) : 'Sign In / Sign Up' ?></span>
+        <span><?= $isHrLoggedIn ? 'Admin Portal' : ($isEmployee ? 'Employee Portal' : ($signedInUser ? 'Hi, ' . e((string)$signedInUser) : 'Sign In / Sign Up')) ?></span>
     </a>
 </div>

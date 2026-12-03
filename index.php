@@ -25,7 +25,7 @@ $inlineStyle     = '.secondary-button:hover { transform: translate(2px,-3px); }'
 include __DIR__ . '/header.inc';
 ?>
 
-<main>
+<main class="home-page">
     <section class="hero-section">
         <div class="hero-content">
             <h1>Build Your<br>Future With Us</h1>

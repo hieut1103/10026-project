@@ -13,7 +13,7 @@ ensure_eoi_table($conn);
 
 $feedbackMsg  = '';
 $feedbackType = 'success';
-$validStatuses = ['New', 'Current', 'Final'];
+$validStatuses = get_eoi_statuses();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf = $_POST['csrf_token'] ?? null;
@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['hr_full_name'],
                 $_SESSION['hr_role'],
                 $_SESSION['auth_user'],
+                $_SESSION['auth_user_id'],
                 $_SESSION['auth_email'],
                 $_SESSION['auth_role']
             );

@@ -66,11 +66,34 @@ function ensure_eoi_table(mysqli $conn): void
         `phone_number` varchar(12) NOT NULL,
         `skills` varchar(255) DEFAULT '',
         `other_skills` varchar(500) DEFAULT '',
-        `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
+        `status` enum('New','Current','Final','Accepted','Rejected') NOT NULL DEFAULT 'New',
         `created_at` timestamp NULL DEFAULT current_timestamp(),
         PRIMARY KEY (`EOInumber`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     $conn->query($sql);
+
+    /* Upgrade databases created before Accepted/Rejected existed */
+    $col = $conn->query("SHOW COLUMNS FROM `eoi` LIKE 'status'");
+    $def = $col ? $col->fetch_assoc() : null;
+    if ($def && strpos((string)$def['Type'], "'Accepted'") === false) {
+        $conn->query("ALTER TABLE `eoi` MODIFY `status` enum('New','Current','Final','Accepted','Rejected') NOT NULL DEFAULT 'New'");
+    }
+}
+
+function get_eoi_statuses(): array
+{
+    return ['New', 'Current', 'Final', 'Accepted', 'Rejected'];
+}
+
+/* Applicant-facing wording: the three review stages all read as "In review" */
+function eoi_status_label(string $status): string
+{
+    return in_array($status, ['Accepted', 'Rejected'], true) ? $status : 'In review';
+}
+
+function eoi_status_class(string $status): string
+{
+    return in_array($status, ['Accepted', 'Rejected'], true) ? $status : 'InReview';
 }
 
 function ensure_users_table(mysqli $conn): void
@@ -81,13 +104,41 @@ function ensure_users_table(mysqli $conn): void
         `full_name` varchar(100) NOT NULL,
         `email` varchar(150) DEFAULT NULL,
         `password` varchar(255) NOT NULL,
-        `role` enum('admin','manager','candidate') NOT NULL DEFAULT 'manager',
+        `role` enum('admin','manager','employee','candidate') NOT NULL DEFAULT 'manager',
+        `job_reference` char(5) DEFAULT NULL,
         `created_at` timestamp NULL DEFAULT current_timestamp(),
         PRIMARY KEY (`user_id`),
         UNIQUE KEY `username` (`username`),
         UNIQUE KEY `email` (`email`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     $conn->query($sql);
+
+    /* Upgrade databases created before the employee role / job link existed */
+    $col = $conn->query("SHOW COLUMNS FROM `users` LIKE 'role'");
+    $def = $col ? $col->fetch_assoc() : null;
+    if ($def && strpos((string)$def['Type'], "'employee'") === false) {
+        $conn->query("ALTER TABLE `users` MODIFY `role` enum('admin','manager','employee','candidate') NOT NULL DEFAULT 'manager'");
+    }
+    $col = $conn->query("SHOW COLUMNS FROM `users` LIKE 'job_reference'");
+    if ($col && $col->num_rows === 0) {
+        $conn->query("ALTER TABLE `users` ADD COLUMN `job_reference` char(5) DEFAULT NULL AFTER `role`");
+    }
+}
+
+function get_employee_position(mysqli $conn, int $userId): ?array
+{
+    $stmt = $conn->prepare("SELECT j.job_reference, j.job_title, j.category, j.location, j.employment_type, j.salary_min, j.salary_max, j.currency, j.reporting_line
+        FROM users u INNER JOIN jobs j ON j.job_reference = u.job_reference
+        WHERE u.user_id = ? LIMIT 1");
+    if (!$stmt) {
+        return null;
+    }
+    $stmt->bind_param('i', $userId);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    $row = $res ? $res->fetch_assoc() : null;
+    $stmt->close();
+    return $row ?: null;
 }
 
 function ensure_jobs_tables(mysqli $conn): void
@@ -217,8 +268,7 @@ function get_eoi_job_references(mysqli $conn): array
 
 function update_eoi_status(mysqli $conn, int $eoiId, string $newStatus): array
 {
-    $validStatuses = ['New', 'Current', 'Final'];
-    if ($eoiId <= 0 || !in_array($newStatus, $validStatuses, true)) {
+    if ($eoiId <= 0 || !in_array($newStatus, get_eoi_statuses(), true)) {
         return ['ok' => false, 'message' => 'Invalid EOI number or status value.'];
     }
     $upd = $conn->prepare("UPDATE eoi SET status = ? WHERE EOInumber = ?");
