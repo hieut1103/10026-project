@@ -3,5 +3,5 @@
 $host = "localhost";
 $user = "root";
 $pwd  = "";
-$sql_db = "Chat_Are_We_Cooked"; 
+$sql_db = "job_website";
 ?>
