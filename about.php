@@ -36,6 +36,8 @@ include __DIR__ . '/header.inc';
         </div>
     </section>
 
+    <hr>
+
     <section class="about-page-section">
         <div class="about-content-block">
             <h2>Project Group Details</h2>

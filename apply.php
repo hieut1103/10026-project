@@ -26,6 +26,8 @@ include __DIR__ . '/header.inc';
         </div>
     </section>
 
+    <hr>
+
     <section class="apply-section">
         <div class="apply-intro">
             <p class="label">JOB APPLICATION</p>

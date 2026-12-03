@@ -2300,6 +2300,35 @@ background-color:#193952;
     }
 }
 
+@media (max-width: 600px) {
+    .apply-page .apply-button {
+        padding: 10px 12px;
+    }
+
+    #search-box,
+    .apply-page #search-box {
+        max-width: max(32px, calc(100vw - 200px));
+    }
+
+    #search-box:hover #search-text,
+    #search-box:has(#search-text:not(:placeholder-shown)) #search-text,
+    .apply-page #search-box:hover #search-text,
+    .apply-page #search-box:has(#search-text:not(:placeholder-shown)) #search-text {
+        box-sizing: border-box;
+        flex: 1 1 0;
+        min-width: 0;
+        width: calc(100% - 32px);
+    }
+
+    #search-box:hover #search-button,
+    #search-box:has(#search-text:not(:placeholder-shown)) #search-button,
+    .apply-page #search-box:hover #search-button,
+    .apply-page #search-box:has(#search-text:not(:placeholder-shown)) #search-button {
+        width: 32px;
+        flex-shrink: 0;
+    }
+}
+
 @media (max-width: 640px) {
     .apply-page .apply-hero .hero-content {
         margin-left: 24px;

@@ -35,6 +35,8 @@ include __DIR__ . '/header.inc';
         </div>
     </section>
 
+    <hr>
+
     <section class="contact-page-section">
         <div class="contact-intro">
             <p class="label" style="color: #14B8A6; font-weight: 700; letter-spacing: 2px; font-size: 13px; margin-bottom: 10px;">GET IN TOUCH</p>
