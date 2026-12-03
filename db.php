@@ -26,17 +26,17 @@ function start_secure_session(): void
     }
 }
 
-function get_db_connection(): mysqli
+function get_db_connection(): mysqli /* make sure it only returns a mysqli object */
 {
-    require __DIR__ . '/settings.php';
+    require __DIR__ . '/settings.php'; /* requiring settings.php, I hope I don't need to explain again */
 
-    mysqli_report(MYSQLI_REPORT_OFF);
-    $conn = @new mysqli($host, $user, $pwd);
+    mysqli_report(MYSQLI_REPORT_OFF); /* disable mysqli warnings, we raw dog it */
+    $conn = @new mysqli($host, $user, $pwd); /* mysqli connection using the settings.php */
     if ($conn->connect_error) {
         die('Database connection failed. Please try again later.');
     }
 
-    $conn->set_charset('utf8mb4');
+    $conn->set_charset('utf8mb4'); /* proper unicode support, cause I want emojis */
 
     if (!$conn->select_db($sql_db)) {
         $safeDb = preg_replace('/[^A-Za-z0-9_]/', '', $sql_db);
