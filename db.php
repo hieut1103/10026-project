@@ -1,22 +1,26 @@
 <?php
 /**
- * Shared database connection, schema bootstrap, and security/sanitisation helpers.
+ * Shared database connection, schema bootstrap(To my group memebers, this is dabase initialisation), 
+ * and security/sanitisation helpers.
  * Uses settings.php for all MySQL connection parameters.
  */
 
 function start_secure_session(): void
 {
-    if (session_status() === PHP_SESSION_NONE) {
-        ini_set('session.use_only_cookies', '1');
-        ini_set('session.use_strict_mode', '1');
+    if (session_status() === PHP_SESSION_NONE) { /* Session active => I sleep, session inactive => here we go */
+        ini_set('session.use_only_cookies', '1'); /* force PHP to store session ID only in cookies */
+        ini_set('session.use_strict_mode', '1'); /* force PHP to reject uninitialised session IDs */
+        /* Who is PHP and why are we forcing bro */
         $isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')
             || (int)($_SERVER['SERVER_PORT'] ?? 0) === 443;
         session_set_cookie_params([
-            'lifetime' => 0,
-            'path' => '/',
-            'secure' => $isHttps,
-            'httponly' => true,
-            'samesite' => 'Lax',
+            'lifetime' => 0, /* create temp session cookie => 9/11 when browser ded */
+            'path' => '/', /* cookie available on domain */
+            'secure' => $isHttps, /* send cookies over secured HTTPS connections */
+            'httponly' => true, /* insert XSS bouncer */
+            'samesite' => 'Lax', /* restrict cross-site cookie sending, but allow top-level navigation */
+                                /* Lax cause it's good balance, Strict is too strict, None is too loose */
+                                /* insert CSRF bouncer */
         ]);
         session_start();
     }
