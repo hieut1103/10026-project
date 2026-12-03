@@ -14,6 +14,8 @@ ensure_jobs_tables($conn);
 ensure_eoi_table($conn);
 
 $isHrLoggedIn = !empty($_SESSION['hr_logged_in']) && in_array($_SESSION['hr_role'] ?? '', ['admin', 'manager'], true);
+$isEmployee = !$isHrLoggedIn && ($_SESSION['auth_role'] ?? '') === 'employee';
+$passwordChangeOpen = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
     $action = (string)$_POST['auth_action'];
@@ -36,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
             $_SESSION['hr_role']
         );
         $isHrLoggedIn = false;
+        $isEmployee = false;
         $authMessage = 'You have signed out.';
         $authOpen = false;
     } elseif ($action === 'signin') {
@@ -64,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
                     $_SESSION['hr_role']      = $user['role'];
                     $isHrLoggedIn = true;
                 }
+                $isEmployee = !$isHrLoggedIn && $user['role'] === 'employee';
                 $authMessage = 'Signed in successfully!';
                 if ($user['role'] === 'employee' || $isHrLoggedIn) {
                     $authOpen = false;
@@ -125,6 +129,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['auth_action'])) {
                 }
             }
         }
+    } elseif ($action === 'change_password') {
+        $authOpen = true;
+        $passwordChangeOpen = true;
+        if (!$isHrLoggedIn && !$isEmployee) {
+            $authMessage = 'You must be signed in as an employee or manager to change your password.';
+            $authMessageType = 'error';
+        } else {
+            $newPassword = (string)($_POST['new_password'] ?? '');
+            $confirmPassword = (string)($_POST['confirm_password'] ?? '');
+            if ($newPassword !== $confirmPassword) {
+                $authMessage = 'The new password and confirmation do not match.';
+                $authMessageType = 'error';
+            } else {
+                $userId = (int)($_SESSION['auth_user_id'] ?? $_SESSION['hr_user_id'] ?? 0);
+                $result = change_user_password(
+                    $conn,
+                    $userId,
+                    (string)($_POST['current_password'] ?? ''),
+                    $newPassword
+                );
+                $authMessage = $result['message'];
+                $authMessageType = $result['ok'] ? 'success' : 'error';
+                if ($result['ok']) {
+                    session_regenerate_id(true);
+                }
+            }
+        }
     } elseif ($action === 'portal_update_status' && $isHrLoggedIn) {
         $authOpen = true;
         $res = update_eoi_status($conn, (int)($_POST['eoi_number'] ?? 0), trim((string)($_POST['new_status'] ?? '')));
@@ -173,7 +204,6 @@ $portalJobRefs = [];
 $portalEoiData = null;
 $candidateEois = [];
 $employeePosition = null;
-$isEmployee = !$isHrLoggedIn && ($_SESSION['auth_role'] ?? '') === 'employee';
 $activeJobs = [];
 
 if ($authOpen && $signedInUser) {
@@ -258,6 +288,22 @@ $validStatuses = get_eoi_statuses();
                             <a href="manage.php" class="btn-outline portal-mini-btn">
                                 <i class="fa-solid fa-up-right-from-square"></i> Full Page
                             </a>
+                        <?php endif; ?>
+                        <?php if ($isHrLoggedIn || $isEmployee): ?>
+                            <details class="password-reset-panel portal-password-panel" <?= $passwordChangeOpen ? 'open' : '' ?>>
+                                <summary class="btn-outline portal-mini-btn">Change Password</summary>
+                                <form method="POST" action="<?= e($currentPage) ?>" class="password-reset-form" novalidate>
+                                    <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
+                                    <input type="hidden" name="auth_action" value="change_password">
+                                    <label for="portal_current_password">Current password</label>
+                                    <input type="password" id="portal_current_password" name="current_password" autocomplete="current-password" required>
+                                    <label for="portal_new_password">New password (at least 12 characters)</label>
+                                    <input type="password" id="portal_new_password" name="new_password" autocomplete="new-password" minlength="12" required>
+                                    <label for="portal_confirm_password">Confirm new password</label>
+                                    <input type="password" id="portal_confirm_password" name="confirm_password" autocomplete="new-password" minlength="12" required>
+                                    <button type="submit" class="btn-teal portal-mini-btn">Update Password</button>
+                                </form>
+                            </details>
                         <?php endif; ?>
                         <form method="POST" action="<?= e($currentPage) ?>" novalidate style="margin: 0;">
                             <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
@@ -437,7 +483,7 @@ $validStatuses = get_eoi_statuses();
                             <?php if ($employeePosition === null): ?>
                                 <p style="color: #CBD5E1;">No position has been assigned to your account yet. Please contact HR.</p>
                             <?php else: ?>
-                                <table class="eoi-table">
+                                <table class="eoi-table employee-position-table">
                                     <tbody>
                                         <tr><th>Position</th><td><?= e($employeePosition['job_title']) ?> (<?= e($employeePosition['job_reference']) ?>)</td></tr>
                                         <tr><th>Salary range</th><td>$<?= number_format((float)$employeePosition['salary_min'], 0) ?> - $<?= number_format((float)$employeePosition['salary_max'], 0) ?> <?= e($employeePosition['currency']) ?></td></tr>

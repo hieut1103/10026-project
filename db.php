@@ -253,6 +253,55 @@ function authenticate_user(mysqli $conn, string $identifier, string $password): 
     return null;
 }
 
+function change_user_password(mysqli $conn, int $userId, string $currentPassword, string $newPassword): array
+{
+    if ($userId <= 0) {
+        return ['ok' => false, 'message' => 'Unable to identify your account. Please sign in again.'];
+    }
+    if (mb_strlen($newPassword, 'UTF-8') < 12) {
+        return ['ok' => false, 'message' => 'Your new password must be at least 12 characters long.'];
+    }
+
+    $select = $conn->prepare("SELECT password FROM users WHERE user_id = ? LIMIT 1");
+    if (!$select) {
+        return ['ok' => false, 'message' => 'Unable to verify your account password right now.'];
+    }
+    $select->bind_param('i', $userId);
+    if (!$select->execute()) {
+        $select->close();
+        return ['ok' => false, 'message' => 'Unable to verify your account password right now.'];
+    }
+    $result = $select->get_result();
+    if (!$result) {
+        $select->close();
+        return ['ok' => false, 'message' => 'Unable to verify your account password right now.'];
+    }
+    $user = $result->fetch_assoc();
+    $select->close();
+
+    if (!$user || !password_verify($currentPassword, $user['password'])) {
+        return ['ok' => false, 'message' => 'Your current password is incorrect.'];
+    }
+
+    $passwordHash = password_hash($newPassword, PASSWORD_DEFAULT);
+    if ($passwordHash === false) {
+        return ['ok' => false, 'message' => 'Unable to secure your new password right now.'];
+    }
+
+    $update = $conn->prepare("UPDATE users SET password = ? WHERE user_id = ?");
+    if (!$update) {
+        return ['ok' => false, 'message' => 'Unable to prepare the password update.'];
+    }
+    $update->bind_param('si', $passwordHash, $userId);
+    $ok = $update->execute();
+    $update->close();
+
+    if (!$ok) {
+        return ['ok' => false, 'message' => 'Unable to update your password right now.'];
+    }
+    return ['ok' => true, 'message' => 'Your password has been updated.'];
+}
+
 function get_eoi_job_references(mysqli $conn): array
 {
     $jobRefs = [];

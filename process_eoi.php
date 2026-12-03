@@ -39,7 +39,9 @@ $conn = get_db_connection();
 ensure_jobs_tables($conn);
 ensure_eoi_table($conn);
 
-// Sanitise inputs (trim, stripslashes, htmlspecialchars)
+// Sanitise inputs (trim, stripslashes, htmlspecialchars) 
+// Please don't put random things in, my sanity is already ded found in a ditch *pray emoji*
+// strtoupper to make sure if user input lowercase => convert to uppercase
 $jobReference   = strtoupper(sanitise_input((string)($_POST['job_reference'] ?? '')));
 $firstName      = sanitise_input((string)($_POST['first_name'] ?? ''));
 $lastName       = sanitise_input((string)($_POST['last_name'] ?? ''));

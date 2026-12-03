@@ -8,11 +8,13 @@ if (empty($_SESSION['hr_logged_in']) || !in_array($_SESSION['hr_role'] ?? '', ['
 }
 
 $conn = get_db_connection();
+ensure_users_table($conn);
 ensure_jobs_tables($conn);
 ensure_eoi_table($conn);
 
 $feedbackMsg  = '';
 $feedbackType = 'success';
+$passwordChangeOpen = false;
 $validStatuses = get_eoi_statuses();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -39,6 +41,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $conn->close();
             header('Location: login.php?logged_out=1');
             exit();
+        } elseif ($action === 'change_password') {
+            $passwordChangeOpen = true;
+            $newPassword = (string)($_POST['new_password'] ?? '');
+            $confirmPassword = (string)($_POST['confirm_password'] ?? '');
+            if ($newPassword !== $confirmPassword) {
+                $feedbackMsg = 'The new password and confirmation do not match.';
+                $feedbackType = 'error';
+            } else {
+                $res = change_user_password(
+                    $conn,
+                    (int)($_SESSION['hr_user_id'] ?? 0),
+                    (string)($_POST['current_password'] ?? ''),
+                    $newPassword
+                );
+                $feedbackMsg = $res['message'];
+                $feedbackType = $res['ok'] ? 'success' : 'error';
+                if ($res['ok']) {
+                    session_regenerate_id(true);
+                }
+            }
         } elseif ($action === 'update_status') {
             $res = update_eoi_status($conn, (int)($_POST['eoi_number'] ?? 0), trim((string)($_POST['new_status'] ?? '')));
             $feedbackMsg  = $res['message'];
@@ -87,13 +109,29 @@ include __DIR__ . '/header.inc';
                     </p>
                 </div>
 
-                <form action="manage.php" method="POST" novalidate>
-                    <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
-                    <input type="hidden" name="manage_action" value="logout">
-                    <button type="submit" class="btn-outline">
-                        <i class="fa-solid fa-right-from-bracket"></i> Sign Out
-                    </button>
-                </form>
+                <div class="manage-header-actions">
+                    <details class="password-reset-panel manage-password-panel" <?= $passwordChangeOpen ? 'open' : '' ?>>
+                        <summary class="btn-outline portal-mini-btn">Change Password</summary>
+                        <form action="manage.php" method="POST" class="password-reset-form" novalidate>
+                            <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
+                            <input type="hidden" name="manage_action" value="change_password">
+                            <label for="manage_current_password">Current password</label>
+                            <input type="password" id="manage_current_password" name="current_password" autocomplete="current-password" required>
+                            <label for="manage_new_password">New password (at least 12 characters)</label>
+                            <input type="password" id="manage_new_password" name="new_password" autocomplete="new-password" minlength="12" required>
+                            <label for="manage_confirm_password">Confirm new password</label>
+                            <input type="password" id="manage_confirm_password" name="confirm_password" autocomplete="new-password" minlength="12" required>
+                            <button type="submit" class="btn-teal portal-mini-btn">Update Password</button>
+                        </form>
+                    </details>
+                    <form action="manage.php" method="POST" novalidate>
+                        <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
+                        <input type="hidden" name="manage_action" value="logout">
+                        <button type="submit" class="btn-outline portal-mini-btn">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </form>
+                </div>
             </div>
 
             <?php if ($feedbackMsg !== ''): ?>
