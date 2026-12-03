@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `eoi` (
   `phone_number` varchar(12) NOT NULL,
   `skills` varchar(255) DEFAULT '',
   `other_skills` varchar(500) DEFAULT '',
-  `status` enum('New','Current','Final','Accepted','Rejected') NOT NULL DEFAULT 'New',
+  `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`EOInumber`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

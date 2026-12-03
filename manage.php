@@ -59,8 +59,7 @@ $eoiRows             = $eoiData['rows'];
 $activeFilterSummary = $eoiData['summary'];
 $viewMode            = $eoiData['viewMode'];
 $filterRef           = $eoiData['filterRef'];
-$firstName           = $eoiData['firstName'];
-$lastName            = $eoiData['lastName'];
+$applicantName       = $eoiData['applicantName'];
 $sortField           = $eoiData['sortField'];
 $sortDir             = $eoiData['sortDir'];
 
@@ -158,14 +157,10 @@ include __DIR__ . '/header.inc';
                         <input type="hidden" name="sort_by" value="<?= e($sortField) ?>">
                         <input type="hidden" name="sort_dir" value="<?= e($sortDir) ?>">
                         <div class="portal-field">
-                            <label for="search_first_name">First Name</label>
-                            <input type="text" id="search_first_name" name="first_name" placeholder="First name (optional)" value="<?= e($firstName) ?>">
+                            <label for="search_applicant_name">Full Name</label>
+                            <input type="text" id="search_applicant_name" name="applicant_name" placeholder="Applicant full name" value="<?= e($applicantName) ?>">
                         </div>
-                        <div class="portal-field">
-                            <label for="search_last_name">Last Name</label>
-                            <input type="text" id="search_last_name" name="last_name" placeholder="Last name (optional)" value="<?= e($lastName) ?>">
-                        </div>
-                        <button type="submit" class="btn-teal" style="width: 100%;">Search Applicant</button>
+                        <button type="submit" class="btn-teal" style="width: 100%;">Search Name</button>
                     </form>
                 </div>
 
@@ -251,7 +246,7 @@ include __DIR__ . '/header.inc';
                                         <span class="status-pill status-<?= e($row['status']) ?>"><?= e($row['status']) ?></span>
                                     </td>
                                     <td>
-                                        <form action="manage.php?mode=<?= urlencode($viewMode) ?>&job_ref=<?= urlencode($filterRef) ?>&first_name=<?= urlencode($firstName) ?>&last_name=<?= urlencode($lastName) ?>&sort_by=<?= urlencode($sortField) ?>&sort_dir=<?= urlencode($sortDir) ?>" method="POST" class="inline-status-form" novalidate>
+                                        <form action="manage.php?mode=<?= urlencode($viewMode) ?>&job_ref=<?= urlencode($filterRef) ?>&applicant_name=<?= urlencode($applicantName) ?>&sort_by=<?= urlencode($sortField) ?>&sort_dir=<?= urlencode($sortDir) ?>" method="POST" class="inline-status-form" novalidate>
                                             <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
                                             <input type="hidden" name="manage_action" value="update_status">
                                             <input type="hidden" name="eoi_number" value="<?= e((string)$row['EOInumber']) ?>">

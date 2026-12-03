@@ -182,8 +182,7 @@ if ($authOpen && $signedInUser) {
         $portalFilters = [
             'mode'       => $_GET['portal_mode'] ?? 'all',
             'job_ref'    => $_GET['portal_job_ref'] ?? '',
-            'first_name' => $_GET['portal_first_name'] ?? '',
-            'last_name'  => $_GET['portal_last_name'] ?? '',
+            'applicant_name' => $_GET['portal_applicant_name'] ?? '',
             'sort_by'    => $_GET['portal_sort_by'] ?? 'EOInumber',
             'sort_dir'   => $_GET['portal_sort_dir'] ?? 'ASC',
         ];
@@ -221,8 +220,7 @@ $preservedParams = $baseQuery;
 unset(
     $preservedParams['portal_mode'],
     $preservedParams['portal_job_ref'],
-    $preservedParams['portal_first_name'],
-    $preservedParams['portal_last_name'],
+    $preservedParams['portal_applicant_name'],
     $preservedParams['portal_sort_by'],
     $preservedParams['portal_sort_dir']
 );
@@ -283,8 +281,7 @@ $validStatuses = get_eoi_statuses();
                         $pSummary   = $portalEoiData['summary'];
                         $pMode      = $portalEoiData['viewMode'];
                         $pRef       = $portalEoiData['filterRef'];
-                        $pFirst     = $portalEoiData['firstName'];
-                        $pLast      = $portalEoiData['lastName'];
+                        $pApplicantName = $portalEoiData['applicantName'];
                         $pSortBy    = $portalEoiData['sortField'];
                         $pSortDir   = $portalEoiData['sortDir'];
                         $overlayActionUrl = $buildRelativeUrl($currentPage, array_merge($baseQuery, ['auth_open' => '1']));
@@ -348,8 +345,7 @@ $validStatuses = get_eoi_statuses();
                                     <?php endif; ?>
                                 <?php endforeach; ?>
                                 <h4>Filter by Applicant</h4>
-                                <input type="text" name="portal_first_name" placeholder="First name" value="<?= e($pFirst) ?>">
-                                <input type="text" name="portal_last_name" placeholder="Last name" value="<?= e($pLast) ?>">
+                                <input type="text" name="portal_applicant_name" placeholder="Full name" value="<?= e($pApplicantName) ?>">
                                 <button type="submit" class="btn-teal portal-control-btn">Search Name</button>
                             </form>
 

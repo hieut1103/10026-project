@@ -66,34 +66,34 @@ function ensure_eoi_table(mysqli $conn): void
         `phone_number` varchar(12) NOT NULL,
         `skills` varchar(255) DEFAULT '',
         `other_skills` varchar(500) DEFAULT '',
-        `status` enum('New','Current','Final','Accepted','Rejected') NOT NULL DEFAULT 'New',
+        `status` enum('New','Current','Final') NOT NULL DEFAULT 'New',
         `created_at` timestamp NULL DEFAULT current_timestamp(),
         PRIMARY KEY (`EOInumber`)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
     $conn->query($sql);
 
-    /* Upgrade databases created before Accepted/Rejected existed */
+    /* Normalize legacy terminal statuses before restricting the enum. */
     $col = $conn->query("SHOW COLUMNS FROM `eoi` LIKE 'status'");
     $def = $col ? $col->fetch_assoc() : null;
-    if ($def && strpos((string)$def['Type'], "'Accepted'") === false) {
-        $conn->query("ALTER TABLE `eoi` MODIFY `status` enum('New','Current','Final','Accepted','Rejected') NOT NULL DEFAULT 'New'");
+    if ($def && (strpos((string)$def['Type'], "'Accepted'") !== false || strpos((string)$def['Type'], "'Rejected'") !== false)) {
+        $conn->query("UPDATE `eoi` SET `status` = 'Final' WHERE `status` IN ('Accepted', 'Rejected')");
+        $conn->query("ALTER TABLE `eoi` MODIFY `status` enum('New','Current','Final') NOT NULL DEFAULT 'New'");
     }
 }
 
 function get_eoi_statuses(): array
 {
-    return ['New', 'Current', 'Final', 'Accepted', 'Rejected'];
+    return ['New', 'Current', 'Final'];
 }
 
-/* Applicant-facing wording: the three review stages all read as "In review" */
 function eoi_status_label(string $status): string
 {
-    return in_array($status, ['Accepted', 'Rejected'], true) ? $status : 'In review';
+    return $status;
 }
 
 function eoi_status_class(string $status): string
 {
-    return in_array($status, ['Accepted', 'Rejected'], true) ? $status : 'InReview';
+    return $status;
 }
 
 function ensure_users_table(mysqli $conn): void
@@ -311,6 +311,7 @@ function query_eoi_records(mysqli $conn, array $filters): array
 {
     $viewMode  = trim((string)($filters['mode'] ?? 'all'));
     $filterRef = strtoupper(trim(stripslashes((string)($filters['job_ref'] ?? ''))));
+    $applicantName = trim(stripslashes((string)($filters['applicant_name'] ?? '')));
     $firstName = trim(stripslashes((string)($filters['first_name'] ?? '')));
     $lastName  = trim(stripslashes((string)($filters['last_name'] ?? '')));
 
@@ -344,6 +345,11 @@ function query_eoi_records(mysqli $conn, array $filters): array
         $params[] = $filterRef;
         $types   .= 's';
         $summary = "Filtered by Job Reference: {$filterRef}";
+    } elseif ($viewMode === 'by_name' && $applicantName !== '') {
+        $sql .= " AND CONCAT(first_name, ' ', last_name) LIKE ?";
+        $params[] = '%' . $applicantName . '%';
+        $types .= 's';
+        $summary = "Filtered by Applicant Name: \"{$applicantName}\"";
     } elseif ($viewMode === 'by_name' && ($firstName !== '' || $lastName !== '')) {
         $parts = [];
         if ($firstName !== '') {
@@ -382,6 +388,7 @@ function query_eoi_records(mysqli $conn, array $filters): array
         'summary'    => $summary,
         'viewMode'   => $viewMode,
         'filterRef'  => $filterRef,
+        'applicantName' => $applicantName,
         'firstName'  => $firstName,
         'lastName'   => $lastName,
         'sortField'  => $sortField,

@@ -2973,23 +2973,8 @@ but if I touch anything remotely related to index.php it went haywire*/
 }
 
 .status-Final {
-    background: rgba(20, 184, 166, 0.22);
-    color: #5EEAD4;
-}
-
-.status-InReview {
-    background: rgba(250, 204, 21, 0.2);
-    color: #FDE047;
-}
-
-.status-Accepted {
     background: rgba(34, 197, 94, 0.22);
     color: #86EFAC;
-}
-
-.status-Rejected {
-    background: rgba(239, 68, 68, 0.22);
-    color: #FCA5A5;
 }
 
 .inline-status-form {
