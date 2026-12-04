@@ -23,7 +23,7 @@
                 type="search"
                 id="search-text"
                 name="q"
-                placeholder="Search for a position"
+                placeholder="Search positions"
                 value="<?= isset($_GET['q']) ? e((string)$_GET['q']) : '' ?>"
             >
             <button id="search-button" type="submit">
