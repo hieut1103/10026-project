@@ -2043,7 +2043,7 @@ background-color:#193952;
     text-align: center;
 }
 
-/* --- Search Box Animation Restoration (Matching home.css) --- */
+/* --- Search Box Animation Restoration (Matching home.css) outdated but I kept the comment here since index was home.css --- */
 .apply-page #search-box {
     background-color: white;
     border-radius: 20px;
